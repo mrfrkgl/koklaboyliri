@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KÖKLAB - Uygur Ev Tasarımı - İnteraktif AI Destekli Mimari Tasarım">
+    <title>KÖKLAB - Uygur Ev Tasarımı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <h1 class="brand-logo">KÖKLAB</h1>
+                <span class="brand-subtitle">Uygur Ev Tasarımı</span>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Karanlık temaya geç" title="Karanlık Tema"
+                    onclick="toggleTheme()">🌙</button>
+                <button class="btn-icon" aria-label="Bilgi" title="Hakkında" onclick="toggleInfo()">ℹ️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stage Progress Indicator -->
+    <div class="stage-progress">
+        <div class="stage-step active" data-stage="1">
+            <span class="stage-number">1</span>
+            <span class="stage-label">Temel</span>
+        </div>
+        <div class="stage-step" data-stage="2">
+            <span class="stage-number">2</span>
+            <span class="stage-label">Dekor</span>
+        </div>
+        <div class="stage-step" data-stage="3">
+            <span class="stage-number">3</span>
+            <span class="stage-label">Profil</span>
+        </div>
+        <div class="stage-step" data-stage="4">
+            <span class="stage-number">4</span>
+            <span class="stage-label">Ortam</span>
+        </div>
+        <div class="stage-step" data-stage="5">
+            <span class="stage-number">5</span>
+            <span class="stage-label">AI</span>
+        </div>
+        <div class="stage-step disabled" data-stage="6" title="Yakında">
+            <span class="stage-number">6</span>
+            <span class="stage-label">Sonuç</span>
+        </div>
+    </div>
+
+    <main class="app-container">
+
+        <!-- 3D Stage Section -->
+        <section class="stage-wrapper">
+            <div class="stage-container">
+
+                <!-- Background Layers (Masked) -->
+                <div id="layer-zemin" class="layer"></div>
+                <div id="layer-duvar" class="layer"></div>
+                <div id="layer-tavan" class="layer"></div>
+                <div id="layer-supa" class="layer"></div>
+                <div id="layer-kapi" class="layer"></div>
+                <div id="layer-sutun" class="layer"></div>
+                <div id="layer-pencere" class="layer"></div>
+
+                <!-- Shadow Overlay (Vignette) -->
+                <div class="shadow-overlay"></div>
+
+                <!-- Master Line Art -->
+                <img src="assets/images/ana_cizgi.jpg" alt="Ana Çizgi" class="master-lineart">
+
+                <!-- Decorative Items -->
+                <img id="decor-hali" src="assets/decorations/dekor_hali.png" alt="Halı" class="decor-item">
+                <img id="decor-dutar" src="assets/decorations/dekor_dutar.png" alt="Dutar" class="decor-item">
+                <img id="decor-rawap" src="assets/decorations/dekor_rewap.png" alt="Rawap" class="decor-item">
+                <img id="decor-tembur" src="assets/decorations/dekor_tembur.png" alt="Tembur" class="decor-item">
+                <img id="decor-sofra1" src="assets/decorations/dekor_sofra.png" alt="Altın Sofra" class="decor-item">
+                <img id="decor-sofra2" src="assets/decorations/dekor_sofra_2.png" alt="Bakır Sofra" class="decor-item">
+                <img id="decor-kabak" src="assets/decorations/dekor_su_kabagi.png" alt="Su Kabağı" class="decor-item">
+                <img id="decor-meyve" src="assets/decorations/dekor_elma.png" alt="Meyve" class="decor-item">
+
+                <!-- User Uploaded Photo -->
+                <img id="decor-uploaded" src="" alt="Uploaded Photo" class="decor-item" style="display: none;">
+
+            </div>
+        </section>
+
+        <!-- STAGE 1: TEMEL YAPI -->
+        <aside id="stage-1" class="control-panel stage-panel active">
+            <!-- 1. DUVARLAR -->
+            <h3 class="section-header">🏛️ DUVARLAR</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="setTex('duvar', 'assets/textures/tex_kerpic_duvar.jpg', 'duvar', this)">
+                    <img src="assets/textures/tex_kerpic_duvar.jpg" alt="Kerpiç Duvar" class="option-preview">
+                    <div class="option-name">Kerpiç</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('duvar', 'assets/textures/tex_mavi_kerpic_duvar.jpg', 'duvar', this)">
+                    <img src="assets/textures/tex_mavi_kerpic_duvar.jpg" alt="Mavi Sıva" class="option-preview">
+                    <div class="option-name">Mavi Sıva</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('duvar', 'assets/textures/tex_kum_tugla_duvar.jpg', 'duvar', this)">
+                    <img src="assets/textures/tex_kum_tugla_duvar.jpg" alt="Kum Tuğla" class="option-preview">
+                    <div class="option-name">Kum Tuğla</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('duvar', 'assets/textures/tex_wall_paper_duvar.jpg', 'duvar', this)">
+                    <img src="assets/textures/tex_wall_paper_duvar.jpg" alt="Duvar Kağıdı" class="option-preview">
+                    <div class="option-name">Duvar Kağıdı</div>
+                </div>
+            </div>
+
+            <!-- 2. TAVAN -->
+            <h3 class="section-header">🏘️ TAVAN</h3>
+            <div class="options-scroller">
+                <div class="option-card" onclick="setTex('tavan', 'assets/textures/tex_gul_tavan.jpg', 'tavan', this)">
+                    <img src="assets/textures/tex_gul_tavan.jpg" alt="Gül Deseni" class="option-preview">
+                    <div class="option-name">Gül Deseni</div>
+                </div>
+                <div class="option-card" onclick="setTex('tavan', 'assets/textures/tex_uzum_tavan.jpg', 'tavan', this)">
+                    <img src="assets/textures/tex_uzum_tavan.jpg" alt="Üzüm Deseni" class="option-preview">
+                    <div class="option-name">Üzüm Deseni</div>
+                </div>
+            </div>
+
+            <!-- 3. ZEMİN -->
+            <h3 class="section-header">🟫 ZEMİN</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="setTex('zemin', 'assets/textures/tex_toprak_zemin.jpg', 'zemin', this)">
+                    <img src="assets/textures/tex_toprak_zemin.jpg" alt="Sıkıştırılmış Toprak" class="option-preview">
+                    <div class="option-name">Toprak</div>
+                </div>
+                <div class="option-card" onclick="setTex('zemin', 'assets/textures/tex_tas_zemin.jpg', 'zemin', this)">
+                    <img src="assets/textures/tex_tas_zemin.jpg" alt="Taş Zemin" class="option-preview">
+                    <div class="option-name">Taş</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('zemin', 'assets/textures/tex_kaldirim_tasi_zemin.jpg', 'zemin', this)">
+                    <img src="assets/textures/tex_kaldirim_tasi_zemin.jpg" alt="Kaldırım Taşı" class="option-preview">
+                    <div class="option-name">Kaldırım</div>
+                </div>
+            </div>
+
+            <!-- 4. SÜTUNLAR -->
+            <h3 class="section-header">🪵 SÜTUNLAR</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="setTex('sutun', 'assets/textures/tex_ahsap_isleme_sutun_2.jpg', 'sutun', this)">
+                    <img src="assets/textures/tex_ahsap_isleme_sutun_2.jpg" alt="İşlemeli" class="option-preview">
+                    <div class="option-name">İşlemeli</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('sutun', 'assets/textures/tex_sedef_sutun.jpg', 'sutun', this)">
+                    <img src="assets/textures/tex_sedef_sutun.jpg" alt="Sedef Kakma" class="option-preview">
+                    <div class="option-name">Sedef Kakma</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('sutun', 'assets/textures/tex_tahta_sutun.jpg', 'sutun', this)">
+                    <img src="assets/textures/tex_tahta_sutun.jpg" alt="Tahta Sütun" class="option-preview">
+                    <div class="option-name">Tahta</div>
+                </div>
+            </div>
+
+            <!-- 5. PENCERELER -->
+            <h3 class="section-header">🪟 PENCERELER</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="setTex('pencere', 'assets/textures/tex_pencere_1.jpg', 'pencere', this)">
+                    <img src="assets/textures/tex_pencere_1.jpg" alt="Pencere 1" class="option-preview">
+                    <div class="option-name">Ahşap Kafes</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('pencere', 'assets/textures/tex_pencere_2.jpg', 'pencere', this)">
+                    <img src="assets/textures/tex_pencere_2.jpg" alt="Pencere 2" class="option-preview">
+                    <div class="option-name">Geleneksel</div>
+                </div>
+                <div class="option-card"
+                    onclick="setTex('pencere', 'assets/textures/tex_pencere_3.jpg', 'pencere', this)">
+                    <img src="assets/textures/tex_pencere_3.jpg" alt="Pencere 3" class="option-preview">
+                    <div class="option-name">İşlemeli</div>
+                </div>
+            </div>
+
+            <!-- 6. KAPI -->
+            <h3 class="section-header">🚪 KAPI</h3>
+            <div class="options-scroller">
+                <div class="option-card" onclick="setTex('kapi', 'assets/textures/tex_kapi_1.png', 'kapi', this)">
+                    <img src="assets/textures/tex_kapi_1.png" alt="Ahşap Kapı" class="option-preview">
+                    <div class="option-name">Ahşap 1</div>
+                </div>
+                <div class="option-card" onclick="setTex('kapi', 'assets/textures/tex_kapi_2.jpg', 'kapi', this)">
+                    <img src="assets/textures/tex_kapi_2.jpg" alt="İşlemeli Kapı" class="option-preview">
+                    <div class="option-name">İşlemeli</div>
+                </div>
+                <div class="option-card" onclick="setTex('kapi', 'assets/textures/tex_kapi_3.jpg', 'kapi', this)">
+                    <img src="assets/textures/tex_kapi_3.jpg" alt="Klasik Kapı" class="option-preview">
+                    <div class="option-name">Klasik</div>
+                </div>
+                <div class="option-card" onclick="setTex('kapi', 'assets/textures/tex_kapi_4.png', 'kapi', this)">
+                    <img src="assets/textures/tex_kapi_4.png" alt="Modern Kapı" class="option-preview">
+                    <div class="option-name">Modern</div>
+                </div>
+            </div>
+
+            <!-- 7. SUPA -->
+            <h3 class="section-header">📐 SUPA (Yükselti)</h3>
+            <div class="options-scroller">
+                <div class="option-card" onclick="setTex('supa', 'assets/textures/tex_supa_kerpic.jpg', 'supa', this)">
+                    <img src="assets/textures/tex_supa_kerpic.jpg" alt="Kerpiç Supa" class="option-preview">
+                    <div class="option-name">Kerpiç</div>
+                </div>
+                <div class="option-card" onclick="setTex('supa', 'assets/textures/tex_supa_tas.jpg', 'supa', this)">
+                    <img src="assets/textures/tex_supa_tas.jpg" alt="Taş Supa" class="option-preview">
+                    <div class="option-name">Taş</div>
+                </div>
+                <div class="option-card" onclick="setTex('supa', 'assets/textures/tex_supa_beton.jpg', 'supa', this)">
+                    <img src="assets/textures/tex_supa_beton.jpg" alt="Beton Supa" class="option-preview">
+                    <div class="option-name">Beton</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- STAGE 2: DEKORASYON -->
+        <aside id="stage-2" class="control-panel stage-panel">
+            <h2 class="stage-title">🎨 Dekorasyonları Seçin</h2>
+
+            <!-- Halı -->
+            <h3 class="section-header">🎨 HALI (Duvar)</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="toggleDecor('hali', this, 'hali1', 'assets/decorations/dekor_hali_1.jpg')">
+                    <img src="assets/decorations/dekor_hali_1.jpg" alt="Atles Halı" class="option-preview">
+                    <div class="option-name">Atles Halı</div>
+                </div>
+                <div class="option-card"
+                    onclick="toggleDecor('hali', this, 'hali2', 'assets/decorations/dekor_hali_2.jpg')">
+                    <img src="assets/decorations/dekor_hali_2.jpg" alt="Kırmızı Halı" class="option-preview">
+                    <div class="option-name">Kırmızı Halı</div>
+                </div>
+                <div class="option-card"
+                    onclick="toggleDecor('hali', this, 'hali3', 'assets/decorations/dekor_hali_3.jpg')">
+                    <img src="assets/decorations/dekor_hali_3.jpg" alt="Mavi Halı" class="option-preview">
+                    <div class="option-name">Mavi Halı</div>
+                </div>
+            </div>
+
+            <!-- Müzik Aletleri -->
+            <h3 class="section-header">🎸 MÜZİK ALETLERİ</h3>
+            <div class="options-scroller">
+                <div class="option-card" onclick="toggleDecor('dutar', this, 'dutar')">
+                    <img src="assets/decorations/dekor_dutar.png" alt="Dutar" class="option-preview">
+                    <div class="option-name">Dutar</div>
+                </div>
+                <div class="option-card" onclick="toggleDecor('rawap', this, 'rawap')">
+                    <img src="assets/decorations/dekor_rewap.png" alt="Rawap" class="option-preview">
+                    <div class="option-name">Rawap</div>
+                </div>
+                <div class="option-card" onclick="toggleDecor('tembur', this, 'tembur')">
+                    <img src="assets/decorations/dekor_tembur.png" alt="Tembur" class="option-preview">
+                    <div class="option-name">Tembur</div>
+                </div>
+            </div>
+
+            <!-- Sofra -->
+            <h3 class="section-header">🍽️ SOFRA</h3>
+            <div class="options-scroller">
+                <div class="option-card" onclick="toggleDecor('sofra1', this, 'sofra1')">
+                    <img src="assets/decorations/dekor_sofra.png" alt="Altın Sofra" class="option-preview">
+                    <div class="option-name">Altın Sofra</div>
+                </div>
+                <div class="option-card" onclick="toggleDecor('sofra2', this, 'sofra2')">
+                    <img src="assets/decorations/dekor_sofra_2.png" alt="Bakır Sofra" class="option-preview">
+                    <div class="option-name">Bakır Sofra</div>
+                </div>
+                <div class="option-card" onclick="toggleDecor('kabak', this, 'kabak')">
+                    <img src="assets/decorations/dekor_su_kabagi.png" alt="Su Kabağı" class="option-preview">
+                    <div class="option-name">Su Kabağı</div>
+                </div>
+            </div>
+
+            <!-- Meyveler & Bitkiler -->
+            <h3 class="section-header">🍎 MEYVELER & BİTKİLER</h3>
+            <div class="options-scroller">
+                <div class="option-card"
+                    onclick="toggleDecor('meyve', this, 'elma', 'assets/decorations/dekor_elma.png')">
+                    <img src="assets/decorations/dekor_elma.png" alt="Elma" class="option-preview">
+                    <div class="option-name">Elma</div>
+                </div>
+                <div class="option-card"
+                    onclick="toggleDecor('meyve', this, 'ayva', 'assets/decorations/dekor_ayva.png')">
+                    <img src="assets/decorations/dekor_ayva.png" alt="Ayva" class="option-preview">
+                    <div class="option-name">Ayva</div>
+                </div>
+                <div class="option-card"
+                    onclick="toggleDecor('meyve', this, 'nar', 'assets/decorations/dekor_nar.png')">
+                    <img src="assets/decorations/dekor_nar.png" alt="Nar" class="option-preview">
+                    <div class="option-name">Nar</div>
+                </div>
+                <div class="option-card"
+                    onclick="toggleDecor('meyve', this, 'cicek', 'assets/decorations/dekor_cicek.png')">
+                    <img src="assets/decorations/dekor_cicek.png" alt="Çiçek" class="option-preview">
+                    <div class="option-name">Çiçek</div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- STAGE 3: PROFİL (FOTOĞRAF YÜKLEME) -->
+        <aside id="stage-3" class="control-panel stage-panel">
+            <h2 class="stage-title">📸 Profil Fotoğrafı Ekle</h2>
+
+            <div class="upload-section">
+                <p class="upload-description">
+                    Fotoğrafınızı yükleyin ve cinsiyetinizi seçin. AI, fotoğrafınızdaki kişiyi geleneksel Uygur
+                    kıyafetleriyle sahneye ekleyecek.
+                    Sadece 1 kişi olan ve olabildiğince tek renk arka plana sahip
+                    fotoğraflar yüklemeye çalışın.
+                </p>
+
+                <!-- File Upload Zone -->
+                <div id="upload-zone" class="upload-zone">
+                    <div class="upload-icon">📤</div>
+                    <div class="upload-text">
+                        <strong>Fotoğraf Seç</strong> veya buraya sürükle
+                    </div>
+                    <div class="upload-hint">PNG, JPG - Maksimum 10MB</div>
+                    <input type="file" id="photo-input" accept="image/png,image/jpeg,image/jpg" style="display: none;">
+                </div>
+
+                <!-- Loading State -->
+                <div id="upload-loading" class="upload-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Arka plan kaldırılıyor...</p>
+                    <small>Bu işlem birkaç saniye sürebilir</small>
+                </div>
+
+                <!-- Preview Area -->
+                <div id="upload-preview" class="upload-preview" style="display: none;">
+                    <div class="preview-header">
+                        <h4>✅ Fotoğraf Hazır</h4>
+                        <button class="btn-remove" onclick="removeUploadedPhoto()">🗑️ Kaldır</button>
+                    </div>
+                    <img id="preview-image" src="" alt="Preview">
+
+                    <!-- Gender Selection -->
+                    <div class="gender-selection">
+                        <h5>Cinsiyet Seçimi (AI için)</h5>
+                        <div class="gender-options">
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="male" onchange="setGender('male')">
+                                <span class="gender-label">👨 Erkek</span>
+                            </label>
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="female" onchange="setGender('female')">
+                                <span class="gender-label">👩 Kadın</span>
+                            </label>
+                        </div>
+                        <p class="gender-hint">Bu bilgi AI'nın doğru Uygur kıyafetini seçmesi için kullanılacak</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- STAGE 4: ORTAM (GÜN ZAMANI & HAVA DURUMU) -->
+        <aside id="stage-4" class="control-panel stage-panel">
+            <h2 class="stage-title">🌤️ Ortam Ayarları</h2>
+
+            <div class="environment-section">
+                <p class="upload-description">
+                    Sahnenin gün zamanını ve hava durumunu seçin.
+                </p>
+
+                <!-- Time of Day -->
+                <h3 class="section-header">🕐 GÜNÜN ZAMANI</h3>
+                <div class="options-scroller">
+                    <div class="option-card" onclick="setTimeOfDay('morning', this)">
+                        <div class="option-preview icon">🌅</div>
+                        <div class="option-name">Sabah</div>
+                    </div>
+                    <div class="option-card" onclick="setTimeOfDay('noon', this)">
+                        <div class="option-preview icon">☀️</div>
+                        <div class="option-name">Öğlen</div>
+                    </div>
+                    <div class="option-card" onclick="setTimeOfDay('evening', this)">
+                        <div class="option-preview icon">🌆</div>
+                        <div class="option-name">Akşam</div>
+                    </div>
+                    <div class="option-card" onclick="setTimeOfDay('night', this)">
+                        <div class="option-preview icon">🌙</div>
+                        <div class="option-name">Gece</div>
+                    </div>
+                </div>
+
+                <!-- Weather -->
+                <h3 class="section-header">🌤️ HAVA DURUMU</h3>
+                <div class="options-scroller">
+                    <div class="option-card" onclick="setWeather('sunny', this)">
+                        <div class="option-preview icon">☀️</div>
+                        <div class="option-name">Güneşli</div>
+                    </div>
+                    <div class="option-card" onclick="setWeather('cloudy', this)">
+                        <div class="option-preview icon">☁️</div>
+                        <div class="option-name">Bulutlu</div>
+                    </div>
+                    <div class="option-card" onclick="setWeather('rainy', this)">
+                        <div class="option-preview icon">🌧️</div>
+                        <div class="option-name">Yağmurlu</div>
+                    </div>
+                    <div class="option-card" onclick="setWeather('snowy', this)">
+                        <div class="option-preview icon">❄️</div>
+                        <div class="option-name">Karlı</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- STAGE 5: AI ÖZET -->
+        <aside id="stage-5" class="control-panel stage-panel">
+            <h2 class="stage-title">🤖 AI ile Oluştur</h2>
+
+            <div class="ai-summary-section">
+                <p class="upload-description">
+                    Seçimlerinizin özeti ve AI tarafından oluşturulacak sahne:
+                </p>
+
+                <!-- Uploaded Photo Summary -->
+                <div class="summary-card" id="photo-summary">
+                    <h4>📸 Profil Fotoğrafı</h4>
+                    <div class="summary-content">
+                        <img id="summary-photo" src="" alt="Yüklenen Fotoğraf" style="display: none;">
+                        <p id="no-photo-msg" class="warning-msg">⚠️ Henüz fotoğraf yüklenmedi</p>
+                    </div>
+                </div>
+
+                <!-- Gender Summary -->
+                <div class="summary-card" id="gender-summary">
+                    <h4>👤 Cinsiyet</h4>
+                    <div class="summary-content">
+                        <p id="summary-gender" class="warning-msg">⚠️ Henüz cinsiyet seçilmedi</p>
+                    </div>
+                </div>
+
+                <!-- Textures Summary -->
+                <div class="summary-card">
+                    <h4>🏛️ Yapı Seçimleri</h4>
+                    <div class="summary-content" id="textures-summary">
+                        <p class="summary-hint">Seçilen dokular burada gösterilecek</p>
+                    </div>
+                </div>
+
+                <!-- Decorations Summary -->
+                <div class="summary-card">
+                    <h4>🎨 Dekorasyon Seçimleri</h4>
+                    <div class="summary-content" id="decorations-summary">
+                        <p class="summary-hint">Seçilen dekorasyonlar burada gösterilecek</p>
+                    </div>
+                </div>
+
+                <!-- Environment Summary -->
+                <div class="summary-card">
+                    <h4>🌤️ Ortam Ayarları</h4>
+                    <div class="summary-content" id="environment-summary">
+                        <p class="summary-hint">Seçilen ortam ayarları burada gösterilecek</p>
+                    </div>
+                </div>
+
+                <!-- AI Prompt Preview -->
+                <div class="summary-card ai-prompt-card">
+                    <h4>🧠 AI Prompt</h4>
+                    <div class="prompt-preview" id="ai-prompt-preview">
+                        <p class="warning-msg">Fotoğraf ve cinsiyet seçimi gerekli</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <!-- STAGE 6: RESULT -->
+        <aside id="stage-6" class="control-panel stage-panel">
+            <h2 class="stage-title">✨ Sonuç</h2>
+
+            <div id="ai-result-container" class="ai-result-container">
+                <!-- Content will be injected by JS -->
+                <div class="result-placeholder">
+                    <p>Henüz görsel üretilmedi.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Stage Navigation - Fixed at Bottom -->
+        <div id="stage-nav" class="stage-navigation">
+            <button id="continue-btn" class="stage-continue-btn" onclick="goToStage(2)">
+                Devam Et →
+            </button>
+        </div>
+
+    </main>
+
+    <script src="ai-utils.js"></script>
+    <script src="script.js"></script>
+    <script src="ai-generation.js"></script>
+</body>
+
+</html>

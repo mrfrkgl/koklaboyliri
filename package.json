@@ -1,0 +1,19 @@
+{
+    "name": "koklab-mimari-oyun",
+    "version": "1.0.0",
+    "description": "KÖKLAB - Uyghur Home Design with AI",
+    "main": "index.html",
+    "scripts": {
+        "deploy": "vercel --prod"
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.21.0",
+        "cors": "^2.8.6",
+        "dotenv": "^17.2.4",
+        "express": "^5.2.1",
+        "replicate": "^0.34.1"
+    },
+    "devDependencies": {
+        "vercel": "^50.11.0"
+    }
+}

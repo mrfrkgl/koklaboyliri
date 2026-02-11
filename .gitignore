@@ -1,0 +1,26 @@
+# KÖKLAB - .gitignore
+
+# Node modules
+node_modules/
+
+# Vercel
+.vercel/
+
+# Environment variables (API Keys)
+.env
+.env.local
+.env.production
+.env*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temp files
+*.log
+temp_function.js
+.vercel
